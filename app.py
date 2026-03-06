@@ -8,6 +8,7 @@ role matching, and personalized learning roadmaps.
 import streamlit as st
 import json
 from datetime import datetime
+from utils.ui import inject_css, render_header, render_metric_card
 
 # ──────────────────────────────────────────────
 # Configuration
@@ -74,91 +75,14 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Custom CSS
-st.markdown("""
-<style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-    
-    .stApp {
-        font-family: 'Inter', sans-serif;
-    }
-    
-    .main-header {
-        text-align: center;
-        padding: 2rem 0;
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        border-radius: 16px;
-        color: white;
-        margin-bottom: 2rem;
-    }
-    
-    .main-header h1 {
-        font-size: 2.5rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-    }
-    
-    .main-header p {
-        font-size: 1.1rem;
-        opacity: 0.9;
-    }
-    
-    .skill-badge {
-        display: inline-block;
-        padding: 4px 12px;
-        border-radius: 20px;
-        font-size: 0.85rem;
-        margin: 3px;
-        font-weight: 500;
-    }
-    
-    .skill-have {
-        background-color: #d4edda;
-        color: #155724;
-        border: 1px solid #c3e6cb;
-    }
-    
-    .skill-gap {
-        background-color: #f8d7da;
-        color: #721c24;
-        border: 1px solid #f5c6cb;
-    }
-    
-    .skill-nice {
-        background-color: #fff3cd;
-        color: #856404;
-        border: 1px solid #ffeeba;
-    }
-    
-    .metric-card {
-        background: #f8f9fa;
-        border-radius: 12px;
-        padding: 1.5rem;
-        text-align: center;
-        border: 1px solid #e9ecef;
-    }
-    
-    .metric-card h2 {
-        font-size: 2rem;
-        font-weight: 700;
-        margin: 0;
-    }
-    
-    .metric-card p {
-        font-size: 0.9rem;
-        color: #6c757d;
-        margin: 0;
-    }
-</style>
-""", unsafe_allow_html=True)
+# Apply SaaS UI Design System
+inject_css()
 
 # Header
-st.markdown("""
-<div class="main-header">
-    <h1>🧠 CareerMind AI</h1>
-    <p>Intelligent Career Transition Advisor — Find your path, bridge the gap</p>
-</div>
-""", unsafe_allow_html=True)
+render_header(
+    title="🧠 CareerMind AI",
+    description="Intelligent Career Transition Advisor — Find your path, bridge the gap"
+)
 
 # Sidebar
 with st.sidebar:
@@ -222,13 +146,13 @@ else:
         # Metrics row
         col1, col2, col3, col4 = st.columns(4)
         with col1:
-            st.metric("Match Score", f"{match_pct:.0f}%")
+            render_metric_card("Match Score", f"{match_pct:.0f}%")
         with col2:
-            st.metric("Skills Met", f"{len(skills_met)}/{len(required)}")
+            render_metric_card("Skills Met", f"{len(skills_met)}/{len(required)}")
         with col3:
-            st.metric("Gaps to Fill", f"{len(skills_gap)}")
+            render_metric_card("Gaps to Fill", f"{len(skills_gap)}")
         with col4:
-            st.metric("Bonus Skills", f"{len(nice_have)}/{len(nice)}")
+            render_metric_card("Bonus Skills", f"{len(nice_have)}/{len(nice)}")
         
         # Skill breakdown
         col_left, col_right = st.columns(2)
@@ -296,9 +220,12 @@ else:
 # Footer
 st.markdown("---")
 st.markdown(
-    "<p style='text-align: center; color: #6c757d;'>"
-    "Built by <a href='https://github.com/trithanhalan'>Alan</a> | "
-    "CareerMind AI — Your intelligent career transition advisor"
-    "</p>",
-    unsafe_allow_html=True
+    """<div style="text-align:center; padding:1.5rem 0;">
+    <p style="color:#A1A1AA !important; font-size:0.85rem; margin:0;">
+        <strong style="color:#00FFAA !important;">CareerMind AI v1.0</strong>
+    </p>
+    <p style="color:#A1A1AA !important; font-size:0.8rem; margin:4px 0 0 0;">
+        Built by Alan | Intelligent Career Transition Advisor
+    </p>
+</div>""", unsafe_allow_html=True
 )
